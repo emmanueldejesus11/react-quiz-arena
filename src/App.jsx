@@ -2,6 +2,7 @@ import { useReducer, useEffect } from 'react'
 import { quizReducer, initialState } from './quizReducer.js'
 import { useLocalStorage } from './useLocalStorage.js'
 import { SettingsContext } from './SettingsContext.js'
+import PlayerCard from './bughunt/PlayerCard.jsx'
 import Header from './components/Header.jsx'
 import Message from './components/Message.jsx'
 import StartScreen from './components/StartScreen.jsx'
@@ -46,6 +47,7 @@ function App() {
       <div className="min-h-screen bg-stone-100 text-stone-800">
         <main className="mx-auto max-w-xl px-6 py-10">
           <Header />
+          <PlayerCard />
           {status === 'loading' && <Message text="Loading questions..." />}
           {status === 'error' && (
             <Message text="Could not load the questions." />
