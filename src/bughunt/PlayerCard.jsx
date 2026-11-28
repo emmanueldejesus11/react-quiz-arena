@@ -35,7 +35,7 @@ function PlayerCard() {
       <p className="mb-2 text-sm font-bold uppercase tracking-wide text-amber-800">
         Bug hunt · Player card
       </p>
-      <NameField />
+      <NameField name={name} setName={setName} />
       <p className="mt-3 text-lg">
         <b>{shownName}</b> · {xp} XP
       </p>
