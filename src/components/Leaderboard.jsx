@@ -15,6 +15,9 @@ function Leaderboard({ scores }) {
           <li key={s.id} className="flex items-center gap-3 py-2">
             <span className="w-6 font-bold text-stone-400">{i + 1}</span>
             <span className="flex-1">{s.name}</span>
+            <span className="text-xs capitalize text-stone-400">
+              {s.difficulty}
+            </span>
             <b>{s.points}</b>
           </li>
         ))}

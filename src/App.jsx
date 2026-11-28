@@ -1,6 +1,7 @@
 import { useReducer, useEffect } from 'react'
 import { quizReducer, initialState } from './quizReducer.js'
 import { useLocalStorage } from './useLocalStorage.js'
+import { SettingsContext } from './SettingsContext.js'
 import Header from './components/Header.jsx'
 import Message from './components/Message.jsx'
 import StartScreen from './components/StartScreen.jsx'
@@ -13,9 +14,10 @@ function App() {
   const [state, dispatch] = useReducer(quizReducer, initialState)
   const { questions, status, index, answer, points, secondsLeft } = state
   const [scores, setScores] = useLocalStorage('leaderboard', [])
+  const [difficulty, setDifficulty] = useLocalStorage('difficulty', 'normal')
  
   function handleSave(name, points) {
-    setScores([...scores, { id: Date.now(), name, points }])
+    setScores([...scores, { id: Date.now(), name, points, difficulty }])
   }
 
   useEffect(() => {
@@ -40,47 +42,51 @@ function App() {
   }, [])
 
   return (
-    <div className="min-h-screen bg-stone-100 text-stone-800">
-      <main className="mx-auto max-w-xl px-6 py-10">
-        <Header />
-        {status === 'loading' && <Message text="Loading questions..." />}
-        {status === 'error' && <Message text="Could not load the questions." />}
-        {status === 'ready' && (
-          <StartScreen
-            count={questions.length}
-            scores={scores}
-            dispatch={dispatch}
-          />
-        )}
-        {status === 'active' && (
-          <>
-          <Timer secondsLeft={secondsLeft} dispatch={dispatch} />
-            <Progress
-              index={index}
-              total={questions.length}
-              points={points}
-              answer={answer}
-            />
-            <Question
-              question={questions[index]}
-              answer={answer}
-              isLast={index === questions.length - 1}
+    <SettingsContext value={{ difficulty, setDifficulty }}>
+      <div className="min-h-screen bg-stone-100 text-stone-800">
+        <main className="mx-auto max-w-xl px-6 py-10">
+          <Header />
+          {status === 'loading' && <Message text="Loading questions..." />}
+          {status === 'error' && (
+            <Message text="Could not load the questions." />
+          )}
+          {status === 'ready' && (
+            <StartScreen
+              count={questions.length}
+              scores={scores}
               dispatch={dispatch}
             />
-          </>
-           )}
-        {status === 'finished' && (
-          <FinishScreen
-            points={points}
-            maxPoints={questions.length * 10}
-            timeUp={secondsLeft === 0}
-            scores={scores}
-            onSave={handleSave}
-            dispatch={dispatch}
-          />
-        )}
-      </main>
-    </div>
+          )}
+          {status === 'active' && (
+            <>
+              <Timer secondsLeft={secondsLeft} dispatch={dispatch} />
+              <Progress
+                index={index}
+                total={questions.length}
+                points={points}
+                answer={answer}
+              />
+              <Question
+                question={questions[index]}
+                answer={answer}
+                isLast={index === questions.length - 1}
+                dispatch={dispatch}
+              />
+            </>
+          )}
+          {status === 'finished' && (
+            <FinishScreen
+              points={points}
+              maxPoints={questions.length * 10}
+              timeUp={secondsLeft === 0}
+              scores={scores}
+              onSave={handleSave}
+              dispatch={dispatch}
+            />
+          )}
+        </main>
+      </div>
+    </SettingsContext>
   )
 }
 
