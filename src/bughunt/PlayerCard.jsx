@@ -1,11 +1,6 @@
 import { useState } from 'react'
 
-function PlayerCard() {
-  const [name, setName] = useState('')
-  const [xp, setXp] = useState(0)
-  const [badges, setBadges] = useState([])
-
-  function NameField() {
+function NameField({ name, setName }) {
     return (
       <input
         value={name}
@@ -15,6 +10,11 @@ function PlayerCard() {
       />
     )
   }
+  
+function PlayerCard() {
+  const [name, setName] = useState('')
+  const [xp, setXp] = useState(0)
+  const [badges, setBadges] = useState([])
 
   function giveBonus() {
     for (let i = 0; i < 5; i++) {
