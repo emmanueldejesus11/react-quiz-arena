@@ -1,18 +1,19 @@
 import { useContext } from 'react'
 import { SettingsContext, SECONDS_PER_QUESTION } from '../SettingsContext.js'
+import { shuffle } from '../shuffle.js'
 import Leaderboard from './Leaderboard.jsx'
-
+ 
 const LEVELS = ['easy', 'normal', 'hard']
-
-function StartScreen({ count, scores, dispatch }) {
+ 
+function StartScreen({ count, questions, scores, dispatch }) {
   const { difficulty, setDifficulty } = useContext(SettingsContext)
   const seconds = SECONDS_PER_QUESTION[difficulty]
-
+ 
   function levelClass(level) {
     if (level === difficulty) return 'bg-[#8B1C2C] text-white'
     return 'bg-stone-100 text-stone-600 hover:bg-stone-200'
   }
-
+ 
   return (
     <>
       <div className="rounded-xl bg-white p-8 text-center shadow">
@@ -41,7 +42,11 @@ function StartScreen({ count, scores, dispatch }) {
         <button
           type="button"
           onClick={() =>
-            dispatch({ type: 'start', secondsPerQuestion: seconds })
+            dispatch({
+              type: 'start',
+              secondsPerQuestion: seconds,
+              questions: shuffle(questions),
+            })
           }
           className="mt-6 cursor-pointer rounded-lg bg-[#8B1C2C] px-8 py-3 font-semibold text-white hover:bg-[#6E1522]"
         >
@@ -52,5 +57,5 @@ function StartScreen({ count, scores, dispatch }) {
     </>
   )
 }
-
+ 
 export default StartScreen
