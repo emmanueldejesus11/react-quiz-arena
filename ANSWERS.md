@@ -37,5 +37,6 @@ Bug 2: After typing one letter, the input lost focus and I had to click it again
 
 Bug 3: Bonus +5 XP added only 1 XP per click. xp is a snapshot of the value for this render, so all five setXp(xp + 1) calls used the same old value (0 + 1). React batches them and the last one wins. Fix: use the updater form setXp((x) => x + 1), so each update starts from the latest value.
  
-Bug 4:
+Bug 4: The badge did not appear when I clicked Earn a badge. It only showed up later, when something else re-rendered the page. badges.push() changed the existing state array in place, and setBadges(badges) passed the same array reference, so React saw no change and skipped the re-render. State must never be mutated. Fix: create a new array with setBadges([...badges, newBadge]).
+
 Bug 5:

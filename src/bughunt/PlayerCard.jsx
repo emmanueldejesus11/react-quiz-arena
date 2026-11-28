@@ -17,15 +17,15 @@ function PlayerCard() {
   const [badges, setBadges] = useState([])
 
   function giveBonus() {
-    for (let i = 0; i < 5; i++) {
-      setXp(xp + 1)
-    }
-  }
+  setXp((prevXp) => prevXp + 5)
+}
 
   function addBadge() {
-    badges.push('Badge ' + (badges.length + 1))
-    setBadges(badges)
-  }
+  setBadges((prevBadges) => [
+    ...prevBadges,
+    'Badge ' + (prevBadges.length + 1)
+  ])
+}
 
   let shownName = name
   if (shownName === '') shownName = 'Player'
