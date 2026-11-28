@@ -39,4 +39,4 @@ Bug 3: Bonus +5 XP added only 1 XP per click. xp is a snapshot of the value for 
  
 Bug 4: The badge did not appear when I clicked Earn a badge. It only showed up later, when something else re-rendered the page. badges.push() changed the existing state array in place, and setBadges(badges) passed the same array reference, so React saw no change and skipped the re-render. State must never be mutated. Fix: create a new array with setBadges([...badges, newBadge]).
 
-Bug 5:
+Bug 5: A lone 0 showed under the buttons before the first badge. badges.length && <ul>...</ul> returns the number 0 when the array is empty, and React renders the number 0 on the page (only false, null and undefined render nothing). Fix: use a real boolean condition, badges.length > 0 && ...
