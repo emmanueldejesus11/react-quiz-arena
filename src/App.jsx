@@ -1,10 +1,14 @@
-import { useState, useEffect } from 'react'
+import { useReducer, useEffect } from 'react'
+import { quizReducer, initialState } from './quizReducer.js'
 import Header from './components/Header.jsx'
 import Message from './components/Message.jsx'
+import StartScreen from './components/StartScreen.jsx'
+import Question from './components/Question.jsx'
+import Progress from './components/Progress.jsx'
 
 function App() {
-  const [questions, setQuestions] = useState([])
-  const [status, setStatus] = useState('loading')
+  const [state, dispatch] = useReducer(quizReducer, initialState)
+  const { questions, status, index, answer, points } = state
 
   useEffect(() => {
     let ignore = false
@@ -14,13 +18,10 @@ function App() {
         const res = await fetch('/questions.json')
         if (!res.ok) throw new Error('HTTP ' + res.status)
         const data = await res.json()
-        if (!ignore) {
-          setQuestions(data)
-          setStatus('ready')
-        }
+       if (!ignore) dispatch({ type: 'loaded', questions: data })
       } catch (err) {
         console.error(err)
-        if (!ignore) setStatus('error')
+         if (!ignore) dispatch({ type: 'failed' })
       }s
     }
 
@@ -37,7 +38,22 @@ function App() {
         {status === 'loading' && <Message text="Loading questions..." />}
         {status === 'error' && <Message text="Could not load the questions." />}
         {status === 'ready' && (
-          <Message text={questions.length + ' questions loaded.'} />
+          <StartScreen count={questions.length} dispatch={dispatch} />
+        )}
+        {status === 'active' && (
+          <>
+            <Progress
+              index={index}
+              total={questions.length}
+              points={points}
+              answer={answer}
+            />
+            <Question
+              question={questions[index]}
+              answer={answer}
+              dispatch={dispatch}
+            />
+          </>
         )}
       </main>
     </div>
