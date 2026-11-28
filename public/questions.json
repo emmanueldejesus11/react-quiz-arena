@@ -1,0 +1,146 @@
+[
+  {
+    "id": 1,
+    "topic": "Components",
+    "question": "What does a React component return?",
+    "options": [
+      "A string of HTML",
+      "JSX that describes the UI",
+      "A real DOM node",
+      "A CSS file"
+    ],
+    "answer": 1
+  },
+  {
+    "id": 2,
+    "topic": "Components",
+    "question": "Why does JSX use className instead of class?",
+    "options": [
+      "class is a JavaScript keyword",
+      "className renders faster",
+      "CSS requires it",
+      "HTML removed class"
+    ],
+    "answer": 0
+  },
+  {
+    "id": 3,
+    "topic": "Components",
+    "question": "Props are...",
+    "options": [
+      "the component's own memory",
+      "changed with setProps",
+      "read-only inputs from the parent",
+      "always strings"
+    ],
+    "answer": 2
+  },
+  {
+    "id": 4,
+    "topic": "State",
+    "question": "count is 0. One click runs setCount(count + 1) three times. What is count after the click?",
+    "options": [
+      "3",
+      "1",
+      "0",
+      "An error"
+    ],
+    "answer": 1
+  },
+  {
+    "id": 5,
+    "topic": "State",
+    "question": "Which update always uses the newest value?",
+    "options": [
+      "setCount(count + 1)",
+      "count++",
+      "count = count + 1",
+      "setCount(c => c + 1)"
+    ],
+    "answer": 3
+  },
+  {
+    "id": 6,
+    "topic": "State",
+    "question": "Why write [...items, newItem] instead of items.push(newItem)?",
+    "options": [
+      "push is slower",
+      "React needs a new array to notice the change",
+      "push is not JavaScript",
+      "spread sorts the array"
+    ],
+    "answer": 1
+  },
+  {
+    "id": 7,
+    "topic": "Effects",
+    "question": "useEffect(fn, []) runs...",
+    "options": [
+      "before every render",
+      "after every render",
+      "once, after the first render",
+      "never"
+    ],
+    "answer": 2
+  },
+  {
+    "id": 8,
+    "topic": "Effects",
+    "question": "An effect starts a setInterval. What should it return?",
+    "options": [
+      "A function that clears the interval",
+      "The interval id",
+      "true",
+      "Nothing"
+    ],
+    "answer": 0
+  },
+  {
+    "id": 9,
+    "topic": "Hooks",
+    "question": "Where may you call Hooks?",
+    "options": [
+      "Inside if statements",
+      "Inside loops",
+      "Inside event handlers",
+      "At the top level of a component or custom Hook"
+    ],
+    "answer": 3
+  },
+  {
+    "id": 10,
+    "topic": "Hooks",
+    "question": "Changing ref.current...",
+    "options": [
+      "re-renders the component",
+      "does not re-render the component",
+      "throws an error",
+      "resets all state"
+    ],
+    "answer": 1
+  },
+  {
+    "id": 11,
+    "topic": "Lists",
+    "question": "Which key is best for a list of students from a database?",
+    "options": [
+      "The array index",
+      "Math.random()",
+      "The student's name",
+      "The student's id"
+    ],
+    "answer": 3
+  },
+  {
+    "id": 12,
+    "topic": "Lists",
+    "question": "count is 0. What does {count && <p>Items</p>} show?",
+    "options": [
+      "Nothing",
+      "0",
+      "Items",
+      "false"
+    ],
+    "answer": 1
+  }
+]

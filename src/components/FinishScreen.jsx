@@ -1,4 +1,4 @@
-function FinishScreen({ points, maxPoints, dispatch }) {
+function FinishScreen({ points, maxPoints, timeUp, dispatch }) {
   const percent = Math.round((points / maxPoints) * 100)
 
   let message = 'Keep practicing. Review the lecture and try again.'
@@ -8,6 +8,9 @@ function FinishScreen({ points, maxPoints, dispatch }) {
 
   return (
     <div className="rounded-xl bg-white p-8 text-center shadow">
+      {timeUp && (
+        <p className="mb-3 font-semibold text-red-600">⏱ Time's up!</p>
+      )}
       <p className="text-sm font-semibold uppercase tracking-wide text-stone-500">
         Your score
       </p>

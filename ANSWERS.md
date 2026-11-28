@@ -1,16 +1,28 @@
-# React + Vite
+# React Quiz Arena: Answers
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Name:
+GitHub username:
 
-Currently, two official plugins are available:
+## Part B · Predict, then run
+Write each answer BEFORE you run the code. Do not change an answer after you run it:
+a wrong prediction with a correct explanation of what really happened still earns 1 point.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+P1:
+P2:
+P3:
+P4:
+P5:
+P6:
+P7:
+P8:
+P9:
+P10:
 
-## React Compiler
+## Part C · Bug hunt
+For each bug: what you saw, why it happened, and how you fixed it.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+Bug 1:
+Bug 2:
+Bug 3:
+Bug 4:
+Bug 5:
